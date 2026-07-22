@@ -1,0 +1,145 @@
+:root {
+  --body-bg: #d9d7cf;
+  --panel: #cfd1cb;
+  --panel-dark: #8d8e85;
+  --display-bg: #b7c9a3;
+  --display-text: #1f2a15;
+  --button: #f4f1e8;
+  --button-soft: #d6d2c5;
+  --button-action: #f0b058;
+  --button-enter: #a8b6c8;
+  --border: #6f7068;
+  --shadow: rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #e2dfd8, #c8c7c0);
+  font-family: "Trebuchet MS", "Arial", sans-serif;
+}
+
+.calculator {
+  width: 380px;
+  padding: 18px;
+  background: linear-gradient(180deg, #d1d2cd, #b7b8b3);
+  border: 3px solid #7e7f79;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.75),
+    0 12px 25px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.calculator__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #41453d;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brand {
+  font-size: 1rem;
+}
+
+.display {
+  background: linear-gradient(180deg, #c6d4ae, #b0c29a);
+  border: 2px solid #5e6655;
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.display__status {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  color: #435036;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.display__value {
+  align-self: flex-end;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--display-text);
+  font-family: "Courier New", monospace;
+}
+
+.keypad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.key {
+  width: 72px;
+  height: 56px;
+  border: 2px solid #7a7b76;
+  border-radius: 10px;
+  background: var(--button);
+  color: #1c1f1a;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 0 rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+
+.key:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.key--soft {
+  background: var(--button-soft);
+}
+
+.key--action {
+  background: var(--button-action);
+  color: #1f1404;
+}
+
+.key--enter {
+  background: var(--button-enter);
+  width: 72px;
+  height: 122px;
+  align-self: stretch;
+  font-size: 0.9rem;
+}
+
+.key--wide {
+  width: 154px;
+}
+
+@media (max-width: 420px) {
+  .calculator {
+    width: calc(100vw - 20px);
+  }
+
+  .key {
+    width: calc((100% - 30px) / 4);
+  }
+
+  .key--wide {
+    width: calc((100% - 30px) / 2 + 2px);
+  }
+}
